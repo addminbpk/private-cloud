@@ -1,0 +1,2 @@
+- Zero Trust
+- VPN only
