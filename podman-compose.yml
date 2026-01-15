@@ -1,0 +1,29 @@
+version: "3.8"
+services:
+  nextcloud:
+    image: nextcloud
+    ports: ["8080:80"]
+    volumes:
+      - /srv/data/cloud:/var/www/html
+    restart: always
+
+  jellyfin:
+    image: jellyfin/jellyfin
+    ports: ["8096:8096"]
+    volumes:
+      - /srv/data/media:/media
+    restart: always
+
+  gitea:
+    image: gitea/gitea
+    ports: ["3000:3000"]
+    volumes:
+      - /srv/data/dev:/data
+    restart: always
+
+  uptime-kuma:
+    image: louislam/uptime-kuma
+    ports: ["3001:3001"]
+    volumes:
+      - /srv/data/dev/uptime:/app/data
+    restart: always
